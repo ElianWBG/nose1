@@ -5,548 +5,880 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BookVerse - Red Social de Lectores</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+:root {
+  --purple: #5b21b6;
+  --purple-dark: #4c1d95;
+  --purple-light: #7c3aed;
+  --pink: #ec4899;
+  --pink-light: #f472b6;
+  --bg: #f4f6fb;
+  --white: #ffffff;
+  --text: #222;
+  --muted: #666;
 }
 
-body{
-    background:#f4f6fb;
-    color:#222;
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
 
 /* ===== NAVBAR ===== */
-
-header{
-    background:white;
-    box-shadow:0 2px 10px rgba(0,0,0,.08);
-    position:sticky;
-    top:0;
-    z-index:100;
+header {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(91,33,182,.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.navbar{
-    max-width:1400px;
-    margin:auto;
-    padding:15px 30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+.navbar {
+  max-width: 1400px;
+  margin: auto;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.logo{
-    font-size:1.8rem;
-    font-weight:bold;
-    color:#5b21b6;
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--purple);
+  letter-spacing: -1px;
 }
 
-.logo span{
-    color:#ec4899;
+.logo span { color: var(--pink); }
+
+.nav-links { display:flex; gap:30px; }
+
+.nav-links a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  font-size: .95rem;
+  position: relative;
+  transition: color .3s;
 }
 
-.nav-links{
-    display:flex;
-    gap:30px;
+.nav-links a::after {
+  content:'';
+  position:absolute;
+  bottom:-4px; left:0;
+  width:0; height:2px;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  border-radius: 2px;
+  transition: width .3s;
 }
 
-.nav-links a{
-    text-decoration:none;
-    color:#444;
-    font-weight:500;
+.nav-links a:hover { color: var(--purple); }
+.nav-links a:hover::after { width:100%; }
+
+.btn {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: all .3s;
+  box-shadow: 0 4px 15px rgba(91,33,182,.3);
 }
 
-.nav-links a:hover{
-    color:#5b21b6;
-}
-
-.btn{
-    background:#5b21b6;
-    color:white;
-    border:none;
-    padding:10px 20px;
-    border-radius:10px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.btn:hover{
-    background:#4c1d95;
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(91,33,182,.4);
 }
 
 /* ===== HERO ===== */
-
-.hero{
-    max-width:1400px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:80px 30px;
-    gap:50px;
+.hero {
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 30px;
+  gap: 50px;
 }
 
-.hero-content{
-    flex:1;
+.hero-content { flex:1; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(91,33,182,.1), rgba(236,72,153,.1));
+  border: 1px solid rgba(91,33,182,.2);
+  color: var(--purple);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  animation: fadeSlideDown .8s ease both;
 }
 
-.hero-content h1{
-    font-size:4rem;
-    line-height:1.1;
-    margin-bottom:20px;
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeSlideDown .8s .1s ease both;
 }
 
-.hero-content h1 span{
-    color:#5b21b6;
+.hero-content h1 span {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.hero-content p{
-    color:#666;
-    font-size:1.1rem;
-    margin-bottom:30px;
+.hero-content p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  animation: fadeSlideDown .8s .2s ease both;
 }
 
-.hero-buttons{
-    display:flex;
-    gap:15px;
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  animation: fadeSlideDown .8s .3s ease both;
 }
 
-.btn-secondary{
-    background:white;
-    border:2px solid #5b21b6;
-    color:#5b21b6;
+.btn-secondary {
+  background: white;
+  border: 2px solid var(--purple);
+  color: var(--purple);
+  box-shadow: none;
 }
 
-.hero-image{
-    flex:1;
+.btn-secondary:hover {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: white;
+  border-color: transparent;
 }
 
-.hero-card{
-    background:white;
-    padding:30px;
-    border-radius:25px;
-    box-shadow:0 15px 40px rgba(0,0,0,.08);
+.hero-image { flex:1; animation: fadeSlideUp .9s .2s ease both; }
+
+.hero-card {
+  background: white;
+  padding: 25px;
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(91,33,182,.12);
+  position: relative;
+  overflow: hidden;
 }
 
-.hero-card img{
-    width:100%;
-    border-radius:15px;
+.hero-card::before {
+  content:'';
+  position:absolute;
+  top:-50px; right:-50px;
+  width:200px; height:200px;
+  background: radial-gradient(circle, rgba(236,72,153,.15), transparent 70%);
+  pointer-events:none;
+}
+
+.hero-card img {
+  width:100%;
+  border-radius: 18px;
+  display: block;
+  object-fit: cover;
+  height: 300px;
 }
 
 /* ===== STATS ===== */
-
-.stats{
-    max-width:1400px;
-    margin:auto;
-    padding:20px 30px 70px;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
+.stats {
+  max-width: 1400px;
+  margin: auto;
+  padding: 20px 30px 70px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
 }
 
-.stat{
-    background:white;
-    padding:25px;
-    text-align:center;
-    border-radius:20px;
-    box-shadow:0 5px 15px rgba(0,0,0,.05);
+.stat {
+  background: white;
+  padding: 28px;
+  text-align: center;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+  transition: transform .3s, box-shadow .3s;
+  position: relative;
+  overflow: hidden;
 }
 
-.stat h2{
-    color:#5b21b6;
-    margin-bottom:10px;
+.stat::before {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:3px;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
 }
+
+.stat:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(91,33,182,.12); }
+
+.stat h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.stat p { color: var(--muted); font-weight: 500; }
 
 /* ===== MAIN ===== */
-
-.main{
-    max-width:1400px;
-    margin:auto;
-    padding:30px;
-    display:grid;
-    grid-template-columns:250px 1fr;
-    gap:30px;
+.main {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 30px;
 }
 
 /* ===== SIDEBAR ===== */
-
-.sidebar{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    height:fit-content;
+.sidebar {
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  height: fit-content;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+  position: sticky;
+  top: 90px;
 }
 
-.sidebar h3{
-    margin-bottom:20px;
+.sidebar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  margin-bottom: 22px;
+  color: var(--text);
 }
 
-.user{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin-bottom:20px;
+.user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 10px;
+  border-radius: 14px;
+  transition: background .3s;
+  cursor: pointer;
 }
 
-.avatar{
-    width:45px;
-    height:45px;
-    border-radius:50%;
-    background:#ddd;
+.user:hover { background: rgba(91,33,182,.05); }
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
 }
 
-.user-info span{
-    color:#777;
-    font-size:.9rem;
+.user-info strong { display:block; font-size:.95rem; }
+.user-info span { color: var(--muted); font-size:.85rem; }
+
+.rank-badge {
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color:white;
+  border-radius: 50px;
+  padding: 2px 10px;
+  font-size: .75rem;
+  font-weight: 700;
 }
 
 /* ===== CONTENT ===== */
+.content { display:flex; flex-direction:column; gap:35px; }
 
-.content{
-    display:flex;
-    flex-direction:column;
-    gap:30px;
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 22px;
+  color: var(--text);
 }
 
 /* ===== BOOKS ===== */
-
-.section-title{
-    margin-bottom:20px;
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
 }
 
-.books{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
+.book-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+  transition: transform .4s cubic-bezier(.175,.885,.32,1.275), box-shadow .4s;
+  cursor: pointer;
+  position: relative;
 }
 
-.book-card{
-    background:white;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 5px 15px rgba(0,0,0,.05);
-    transition:.3s;
+.book-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(91,33,182,.18);
 }
 
-.book-card:hover{
-    transform:translateY(-5px);
+.book-cover {
+  height: 260px;
+  position: relative;
+  overflow: hidden;
 }
 
-.book-cover{
-    height:280px;
-    background:linear-gradient(135deg,#5b21b6,#ec4899);
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+  display: block;
 }
 
-.book-content{
-    padding:20px;
+.book-card:hover .book-cover img { transform: scale(1.08); }
+
+.book-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(91,33,182,.7) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .4s;
+  display: flex;
+  align-items: flex-end;
+  padding: 15px;
 }
 
-.book-content h4{
-    margin-bottom:10px;
+.book-card:hover .book-overlay { opacity: 1; }
+
+.book-overlay-btn {
+  background: white;
+  color: var(--purple);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: background .3s;
+  font-family: 'DM Sans', sans-serif;
 }
 
-.book-content p{
-    color:#666;
-    font-size:.9rem;
+.book-overlay-btn:hover { background: var(--pink); color:white; }
+
+.book-content { padding: 18px; }
+
+.book-content h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.book-content p { color: var(--muted); font-size: .88rem; }
+
+.book-rating {
+  margin-top: 8px;
+  color: #f59e0b;
+  font-size: .85rem;
 }
 
 /* ===== FEED ===== */
-
-.feed-post{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 5px 15px rgba(0,0,0,.05);
+.feed-post {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(to bottom, var(--purple), var(--pink)) 1;
+  transition: box-shadow .3s;
 }
 
-.feed-header{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin-bottom:15px;
+.feed-post:hover { box-shadow: 0 10px 35px rgba(91,33,182,.12); }
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
-.feed-post p{
-    color:#555;
-    line-height:1.6;
+.feed-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-light), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
 }
 
-.actions{
-    margin-top:15px;
-    display:flex;
-    gap:20px;
-    color:#777;
+.feed-meta strong { display:block; font-size:.97rem; }
+.feed-meta span { color:var(--muted); font-size:.82rem; }
+
+.feed-post p {
+  color: #555;
+  line-height: 1.7;
+  font-size: .97rem;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 20px;
+}
+
+.action-btn {
+  background: none;
+  border: 1px solid #e5e7eb;
+  color: var(--muted);
+  padding: 7px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem;
+  transition: all .3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-btn:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: rgba(91,33,182,.05);
+  transform: scale(1.04);
 }
 
 /* ===== GROUPS ===== */
-
-.groups{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
 }
 
-.group-card{
-    background:white;
-    padding:25px;
-    border-radius:20px;
-    box-shadow:0 5px 15px rgba(0,0,0,.05);
+.group-card {
+  background: white;
+  padding: 26px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+  transition: transform .3s, box-shadow .3s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
 }
 
-.group-card h4{
-    color:#5b21b6;
-    margin-bottom:10px;
+.group-card::after {
+  content:'';
+  position:absolute;
+  top:-40px; right:-40px;
+  width:100px; height:100px;
+  background: radial-gradient(circle, rgba(91,33,182,.08), transparent 70%);
+  border-radius:50%;
+  transition: transform .4s;
+}
+
+.group-card:hover { transform: translateY(-6px); box-shadow: 0 15px 35px rgba(91,33,182,.12); }
+.group-card:hover::after { transform: scale(2.5); }
+
+.group-card h4 {
+  color: var(--purple);
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.group-card p { color: var(--muted); font-size: .9rem; line-height:1.6; }
+
+.group-members {
+  margin-top: 14px;
+  font-size: .82rem;
+  color: var(--pink);
+  font-weight: 600;
 }
 
 /* ===== FOOTER ===== */
+footer {
+  margin-top: 80px;
+  background: #111827;
+  color: white;
+  text-align: center;
+  padding: 50px 30px;
+  position: relative;
+  overflow: hidden;
+}
 
-footer{
-    margin-top:70px;
-    background:#111827;
-    color:white;
-    text-align:center;
-    padding:40px;
+footer::before {
+  content:'';
+  position:absolute;
+  top:-100px; left:50%;
+  transform:translateX(-50%);
+  width:400px; height:200px;
+  background: radial-gradient(ellipse, rgba(91,33,182,.3), transparent 70%);
+}
+
+footer h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom: 12px;
+}
+
+footer p { color: #9ca3af; font-size:.95rem; line-height:2; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeSlideDown {
+  from { opacity:0; transform:translateY(-20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ===== RESPONSIVE ===== */
-
-@media(max-width:1000px){
-
-.hero{
-    flex-direction:column;
+@media(max-width:1000px) {
+  .hero { flex-direction:column; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .main { grid-template-columns:1fr; }
+  .sidebar { position:static; }
 }
 
-.stats{
-    grid-template-columns:repeat(2,1fr);
-}
-
-.main{
-    grid-template-columns:1fr;
-}
-
-}
-
-@media(max-width:700px){
-
-.hero-content h1{
-    font-size:2.5rem;
-}
-
-.stats{
-    grid-template-columns:1fr;
-}
-
-.nav-links{
-    display:none;
-}
-
+@media(max-width:700px) {
+  .hero-content h1 { font-size:2.6rem; }
+  .stats { grid-template-columns:1fr; }
+  .nav-links { display:none; }
 }
 </style>
 </head>
 <body>
 
+<!-- NAVBAR -->
 <header>
-    <div class="navbar">
-        <div class="logo">Book<span>Verse</span></div>
-
-        <div class="nav-links">
-            <a href="#">Inicio</a>
-            <a href="#">Libros</a>
-            <a href="#">Reseñas</a>
-            <a href="#">Grupos</a>
-            <a href="#">Autores</a>
-        </div>
-
-        <button class="btn">Iniciar Sesión</button>
+  <div class="navbar">
+    <div class="logo">Book<span>Verse</span></div>
+    <div class="nav-links">
+      <a href="#">Inicio</a>
+      <a href="#">Libros</a>
+      <a href="#">Reseñas</a>
+      <a href="#">Grupos</a>
+      <a href="#">Autores</a>
     </div>
+    <button class="btn">Iniciar Sesión</button>
+  </div>
 </header>
 
+<!-- HERO -->
 <section class="hero">
-
-    <div class="hero-content">
-        <h1>La red social para <span>lectores apasionados</span></h1>
-
-        <p>
-            Descubre libros, comparte reseñas, sigue a otros lectores,
-            participa en grupos de lectura y construye tu propia biblioteca digital.
-        </p>
-
-        <div class="hero-buttons">
-            <button class="btn">Comenzar</button>
-            <button class="btn btn-secondary">Explorar Libros</button>
-        </div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ Más de 150K lectores activos</div>
+    <h1>La red social para <span>lectores apasionados</span></h1>
+    <p>Descubre libros, comparte reseñas, sigue a otros lectores, participa en grupos de lectura y construye tu propia biblioteca digital.</p>
+    <div class="hero-buttons">
+      <button class="btn">Comenzar</button>
+      <button class="btn btn-secondary">Explorar Libros</button>
     </div>
-
-    <div class="hero-image">
-        <div class="hero-card">
-            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800"
-                 alt="Lectura">
-        </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800" alt="Lectura">
     </div>
-
+  </div>
 </section>
 
+<!-- STATS -->
 <section class="stats">
-
-    <div class="stat">
-        <h2>150K+</h2>
-        <p>Lectores</p>
-    </div>
-
-    <div class="stat">
-        <h2>85K+</h2>
-        <p>Libros</p>
-    </div>
-
-    <div class="stat">
-        <h2>600K+</h2>
-        <p>Reseñas</p>
-    </div>
-
-    <div class="stat">
-        <h2>2.500+</h2>
-        <p>Grupos</p>
-    </div>
-
+  <div class="stat reveal">
+    <h2>150K+</h2>
+    <p>Lectores</p>
+  </div>
+  <div class="stat reveal">
+    <h2>85K+</h2>
+    <p>Libros</p>
+  </div>
+  <div class="stat reveal">
+    <h2>600K+</h2>
+    <p>Reseñas</p>
+  </div>
+  <div class="stat reveal">
+    <h2>2.500+</h2>
+    <p>Grupos</p>
+  </div>
 </section>
 
+<!-- MAIN -->
 <div class="main">
 
-    <aside class="sidebar">
+  <!-- SIDEBAR -->
+  <aside class="sidebar reveal">
+    <h3>Lectores Destacados</h3>
 
-        <h3>Lectores Destacados</h3>
+    <div class="user">
+      <div class="avatar">M</div>
+      <div class="user-info">
+        <strong>María</strong>
+        <span>120 libros leídos</span>
+      </div>
+      <span class="rank-badge">#1</span>
+    </div>
 
-        <div class="user">
-            <div class="avatar"></div>
-            <div class="user-info">
-                <strong>María</strong>
-                <span>120 libros</span>
+    <div class="user">
+      <div class="avatar">J</div>
+      <div class="user-info">
+        <strong>Juan</strong>
+        <span>95 libros leídos</span>
+      </div>
+      <span class="rank-badge">#2</span>
+    </div>
+
+    <div class="user">
+      <div class="avatar">E</div>
+      <div class="user-info">
+        <strong>Elian</strong>
+        <span>87 libros leídos</span>
+      </div>
+      <span class="rank-badge">#3</span>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <section class="content">
+
+    <!-- LIBROS TENDENCIA -->
+    <div class="reveal">
+      <h2 class="section-title">📚 Libros Tendencia</h2>
+      <div class="books">
+
+        <div class="book-card">
+          <div class="book-cover">
+            <img src="https://covers.openlibrary.org/b/id/8228691-L.jpg" alt="Cien Años de Soledad"
+                 onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop'">
+            <div class="book-overlay">
+              <button class="book-overlay-btn">Ver reseñas</button>
             </div>
+          </div>
+          <div class="book-content">
+            <h4>Cien Años de Soledad</h4>
+            <p>Gabriel García Márquez</p>
+            <div class="book-rating">★★★★★ 4.9</div>
+          </div>
         </div>
 
-        <div class="user">
-            <div class="avatar"></div>
-            <div class="user-info">
-                <strong>Juan</strong>
-                <span>95 libros</span>
+        <div class="book-card">
+          <div class="book-cover">
+            <img src="https://covers.openlibrary.org/b/id/8575708-L.jpg" alt="1984"
+                 onerror="this.src='https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=400&h=600&fit=crop'">
+            <div class="book-overlay">
+              <button class="book-overlay-btn">Ver reseñas</button>
             </div>
+          </div>
+          <div class="book-content">
+            <h4>1984</h4>
+            <p>George Orwell</p>
+            <div class="book-rating">★★★★★ 4.8</div>
+          </div>
         </div>
 
-        <div class="user">
-            <div class="avatar"></div>
-            <div class="user-info">
-                <strong>Elian</strong>
-                <span>87 libros</span>
+        <div class="book-card">
+          <div class="book-cover">
+            <img src="https://covers.openlibrary.org/b/id/8479576-L.jpg" alt="El Principito"
+                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop'">
+            <div class="book-overlay">
+              <button class="book-overlay-btn">Ver reseñas</button>
             </div>
+          </div>
+          <div class="book-content">
+            <h4>El Principito</h4>
+            <p>Antoine de Saint-Exupéry</p>
+            <div class="book-rating">★★★★★ 4.9</div>
+          </div>
         </div>
 
-    </aside>
-
-    <section class="content">
-
-        <div>
-
-            <h2 class="section-title">Libros Tendencia</h2>
-
-            <div class="books">
-
-                <div class="book-card">
-                    <div class="book-cover"></div>
-                    <div class="book-content">
-                        <h4>Cien Años de Soledad</h4>
-                        <p>Gabriel García Márquez</p>
-                    </div>
-                </div>
-
-                <div class="book-card">
-                    <div class="book-cover"></div>
-                    <div class="book-content">
-                        <h4>1984</h4>
-                        <p>George Orwell</p>
-                    </div>
-                </div>
-
-                <div class="book-card">
-                    <div class="book-cover"></div>
-                    <div class="book-content">
-                        <h4>El Principito</h4>
-                        <p>Antoine de Saint-Exupéry</p>
-                    </div>
-                </div>
-
-                <div class="book-card">
-                    <div class="book-cover"></div>
-                    <div class="book-content">
-                        <h4>Don Quijote</h4>
-                        <p>Miguel de Cervantes</p>
-                    </div>
-                </div>
-
+        <div class="book-card">
+          <div class="book-cover">
+            <img src="https://covers.openlibrary.org/b/id/9833859-L.jpg" alt="Don Quijote"
+                 onerror="this.src='https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop'">
+            <div class="book-overlay">
+              <button class="book-overlay-btn">Ver reseñas</button>
             </div>
-
+          </div>
+          <div class="book-content">
+            <h4>Don Quijote</h4>
+            <p>Miguel de Cervantes</p>
+            <div class="book-rating">★★★★☆ 4.7</div>
+          </div>
         </div>
 
-        <div>
+      </div>
+    </div>
 
-            <h2 class="section-title">Reseñas Recientes</h2>
+    <!-- RESEÑAS RECIENTES -->
+    <div class="reveal">
+      <h2 class="section-title">💬 Reseñas Recientes</h2>
 
-            <div class="feed-post">
+      <div class="feed-post">
+        <div class="feed-header">
+          <div class="feed-avatar">A</div>
+          <div class="feed-meta">
+            <strong>Ana Torres</strong>
+            <span>hace 2 horas</span>
+          </div>
+        </div>
+        <p>Acabo de terminar "1984". Una novela impactante que sigue siendo increíblemente actual. La forma en que Orwell describe el control total sobre la sociedad te hace reflexionar profundamente sobre el mundo en que vivimos. ⭐⭐⭐⭐⭐</p>
+        <div class="actions">
+          <button class="action-btn">👍 245 útiles</button>
+          <button class="action-btn">💬 48 comentarios</button>
+          <button class="action-btn">🔖 Guardar</button>
+        </div>
+      </div>
 
-                <div class="feed-header">
-                    <div class="avatar"></div>
-                    <strong>Ana Torres</strong>
-                </div>
+      <br>
 
-                <p>
-                    Acabo de terminar "1984". Una novela impactante que
-                    sigue siendo increíblemente actual. ⭐⭐⭐⭐⭐
-                </p>
+      <div class="feed-post">
+        <div class="feed-header">
+          <div class="feed-avatar" style="background:linear-gradient(135deg,#ec4899,#f59e0b)">C</div>
+          <div class="feed-meta">
+            <strong>Carlos Ruiz</strong>
+            <span>hace 5 horas</span>
+          </div>
+        </div>
+        <p>El Principito es un libro que deberías leer de niño y releer de adulto. Cada vez encuentras algo nuevo. "Lo esencial es invisible a los ojos" — esta frase nunca pasa de moda. ⭐⭐⭐⭐⭐</p>
+        <div class="actions">
+          <button class="action-btn">👍 187 útiles</button>
+          <button class="action-btn">💬 31 comentarios</button>
+          <button class="action-btn">🔖 Guardar</button>
+        </div>
+      </div>
+    </div>
 
-                <div class="actions">
-                    <span>👍 245 útiles</span>
-                    <span>💬 48 comentarios</span>
-                </div>
+    <!-- GRUPOS DE LECTURA -->
+    <div class="reveal">
+      <h2 class="section-title">🌐 Grupos de Lectura</h2>
+      <div class="groups">
 
-            </div>
-
+        <div class="group-card">
+          <h4>📚 Club de Literatura Clásica</h4>
+          <p>Comparte análisis y opiniones sobre obras clásicas de la literatura universal.</p>
+          <div class="group-members">👥 3.4K miembros activos</div>
         </div>
 
-        <div>
-
-            <h2 class="section-title">Grupos de Lectura</h2>
-
-            <div class="groups">
-
-                <div class="group-card">
-                    <h4>📚 Club de Literatura Clásica</h4>
-                    <p>Comparte análisis y opiniones sobre obras clásicas.</p>
-                </div>
-
-                <div class="group-card">
-                    <h4>🚀 Ciencia Ficción</h4>
-                    <p>Explora mundos futuristas y aventuras espaciales.</p>
-                </div>
-
-                <div class="group-card">
-                    <h4>🔍 Misterio y Suspenso</h4>
-                    <p>Debates sobre novelas policiales y thrillers.</p>
-                </div>
-
-            </div>
-
+        <div class="group-card">
+          <h4>🚀 Ciencia Ficción</h4>
+          <p>Explora mundos futuristas, aventuras espaciales y tecnología del mañana.</p>
+          <div class="group-members">👥 2.1K miembros activos</div>
         </div>
 
-    </section>
+        <div class="group-card">
+          <h4>🔍 Misterio y Suspenso</h4>
+          <p>Debates emocionantes sobre novelas policiales, thrillers y detectives.</p>
+          <div class="group-members">👥 1.8K miembros activos</div>
+        </div>
 
+      </div>
+    </div>
+
+  </section>
 </div>
 
+<!-- FOOTER -->
 <footer>
-    <h3>BookVerse</h3>
-    <p>Proyecto Integrador - Red Social de Lectores</p>
-    <p>Ingeniería de Software • Bases de Datos • UNEMI</p>
+  <h3>BookVerse</h3>
+  <p>Proyecto Integrador — Red Social de Lectores</p>
+  <p>Ingeniería de Software • Bases de Datos • UNEMI</p>
 </footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Book card tilt effect
+document.querySelectorAll('.book-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const rotX = ((y - cy) / cy) * -6;
+    const rotY = ((x - cx) / cx) * 6;
+    card.style.transform = `translateY(-10px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.01)`;
+    card.style.transition = 'transform .1s ease';
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .5s cubic-bezier(.175,.885,.32,1.275)';
+  });
+});
+
+// Stat counter animation
+const counters = document.querySelectorAll('.stat h2');
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      el.style.animation = 'fadeSlideDown .6s ease both';
+      countObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(c => countObserver.observe(c));
+</script>
 
 </body>
 </html>
