@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookVerse - Red Social de Lectores</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6fb;
+    color:#222;
+}
+
+/* ===== NAVBAR ===== */
+
+header{
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:bold;
+    color:#5b21b6;
+}
+
+.logo span{
+    color:#ec4899;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#444;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:#5b21b6;
+}
+
+.btn{
+    background:#5b21b6;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#4c1d95;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    max-width:1400px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:80px 30px;
+    gap:50px;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-content h1 span{
+    color:#5b21b6;
+}
+
+.hero-content p{
+    color:#666;
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.btn-secondary{
+    background:white;
+    border:2px solid #5b21b6;
+    color:#5b21b6;
+}
+
+.hero-image{
+    flex:1;
+}
+
+.hero-card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.hero-card img{
+    width:100%;
+    border-radius:15px;
+}
+
+/* ===== STATS ===== */
+
+.stats{
+    max-width:1400px;
+    margin:auto;
+    padding:20px 30px 70px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.stat{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.stat h2{
+    color:#5b21b6;
+    margin-bottom:10px;
+}
+
+/* ===== MAIN ===== */
+
+.main{
+    max-width:1400px;
+    margin:auto;
+    padding:30px;
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:30px;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    height:fit-content;
+}
+
+.sidebar h3{
+    margin-bottom:20px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#ddd;
+}
+
+.user-info span{
+    color:#777;
+    font-size:.9rem;
+}
+
+/* ===== CONTENT ===== */
+
+.content{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+/* ===== BOOKS ===== */
+
+.section-title{
+    margin-bottom:20px;
+}
+
+.books{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.book-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.book-card:hover{
+    transform:translateY(-5px);
+}
+
+.book-cover{
+    height:280px;
+    background:linear-gradient(135deg,#5b21b6,#ec4899);
+}
+
+.book-content{
+    padding:20px;
+}
+
+.book-content h4{
+    margin-bottom:10px;
+}
+
+.book-content p{
+    color:#666;
+    font-size:.9rem;
+}
+
+/* ===== FEED ===== */
+
+.feed-post{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.feed-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.feed-post p{
+    color:#555;
+    line-height:1.6;
+}
+
+.actions{
+    margin-top:15px;
+    display:flex;
+    gap:20px;
+    color:#777;
+}
+
+/* ===== GROUPS ===== */
+
+.groups{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.group-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.group-card h4{
+    color:#5b21b6;
+    margin-bottom:10px;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    margin-top:70px;
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:1000px){
+
+.hero{
+    flex-direction:column;
+}
+
+.stats{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.main{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:700px){
+
+.hero-content h1{
+    font-size:2.5rem;
+}
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">Book<span>Verse</span></div>
+
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Libros</a>
+            <a href="#">Reseñas</a>
+            <a href="#">Grupos</a>
+            <a href="#">Autores</a>
+        </div>
+
+        <button class="btn">Iniciar Sesión</button>
+    </div>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>La red social para <span>lectores apasionados</span></h1>
+
+        <p>
+            Descubre libros, comparte reseñas, sigue a otros lectores,
+            participa en grupos de lectura y construye tu propia biblioteca digital.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="btn">Comenzar</button>
+            <button class="btn btn-secondary">Explorar Libros</button>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800"
+                 alt="Lectura">
+        </div>
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>150K+</h2>
+        <p>Lectores</p>
+    </div>
+
+    <div class="stat">
+        <h2>85K+</h2>
+        <p>Libros</p>
+    </div>
+
+    <div class="stat">
+        <h2>600K+</h2>
+        <p>Reseñas</p>
+    </div>
+
+    <div class="stat">
+        <h2>2.500+</h2>
+        <p>Grupos</p>
+    </div>
+
+</section>
+
+<div class="main">
+
+    <aside class="sidebar">
+
+        <h3>Lectores Destacados</h3>
+
+        <div class="user">
+            <div class="avatar"></div>
+            <div class="user-info">
+                <strong>María</strong>
+                <span>120 libros</span>
+            </div>
+        </div>
+
+        <div class="user">
+            <div class="avatar"></div>
+            <div class="user-info">
+                <strong>Juan</strong>
+                <span>95 libros</span>
+            </div>
+        </div>
+
+        <div class="user">
+            <div class="avatar"></div>
+            <div class="user-info">
+                <strong>Elian</strong>
+                <span>87 libros</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <section class="content">
+
+        <div>
+
+            <h2 class="section-title">Libros Tendencia</h2>
+
+            <div class="books">
+
+                <div class="book-card">
+                    <div class="book-cover"></div>
+                    <div class="book-content">
+                        <h4>Cien Años de Soledad</h4>
+                        <p>Gabriel García Márquez</p>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover"></div>
+                    <div class="book-content">
+                        <h4>1984</h4>
+                        <p>George Orwell</p>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover"></div>
+                    <div class="book-content">
+                        <h4>El Principito</h4>
+                        <p>Antoine de Saint-Exupéry</p>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover"></div>
+                    <div class="book-content">
+                        <h4>Don Quijote</h4>
+                        <p>Miguel de Cervantes</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <h2 class="section-title">Reseñas Recientes</h2>
+
+            <div class="feed-post">
+
+                <div class="feed-header">
+                    <div class="avatar"></div>
+                    <strong>Ana Torres</strong>
+                </div>
+
+                <p>
+                    Acabo de terminar "1984". Una novela impactante que
+                    sigue siendo increíblemente actual. ⭐⭐⭐⭐⭐
+                </p>
+
+                <div class="actions">
+                    <span>👍 245 útiles</span>
+                    <span>💬 48 comentarios</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <h2 class="section-title">Grupos de Lectura</h2>
+
+            <div class="groups">
+
+                <div class="group-card">
+                    <h4>📚 Club de Literatura Clásica</h4>
+                    <p>Comparte análisis y opiniones sobre obras clásicas.</p>
+                </div>
+
+                <div class="group-card">
+                    <h4>🚀 Ciencia Ficción</h4>
+                    <p>Explora mundos futuristas y aventuras espaciales.</p>
+                </div>
+
+                <div class="group-card">
+                    <h4>🔍 Misterio y Suspenso</h4>
+                    <p>Debates sobre novelas policiales y thrillers.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <h3>BookVerse</h3>
+    <p>Proyecto Integrador - Red Social de Lectores</p>
+    <p>Ingeniería de Software • Bases de Datos • UNEMI</p>
+</footer>
+
+</body>
+</html>
